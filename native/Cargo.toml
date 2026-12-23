@@ -1,0 +1,20 @@
+[package]
+name = "ringrtc_jvm"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "JNI-Anbindung des RingRTC-Kerns (feature native) für die Desktop-JVM"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Fassung fest, muss zur RingRTC-Fassung von Rohrpost-Android passen.
+ringrtc = { git = "https://github.com/signalapp/ringrtc", tag = "v2.78.2", default-features = false, features = ["prebuilt_webrtc"] }
+jni = { version = "0.22.4", default-features = false }
+anyhow = "1"
+log = "0.4"
+
+# Kamera am PC: nokhwa, Apache-2.0, unter Windows Media Foundation.
+[target.'cfg(windows)'.dependencies]
+nokhwa = { version = "0.10", default-features = false, features = ["input-msmf", "decoding"] }

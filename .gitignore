@@ -1,0 +1,10 @@
+build/
+.gradle/
+*.class
+*.so
+*.dll
+*.dylib
+local.properties
+.idea/
+*.iml
+target/
